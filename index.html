@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figuras en las esquinas</title>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.js"></script>
+</head>
+<body style="margin: 0; background-color: #202020;">
+  <script>
+    const config = {
+      type: Phaser.AUTO,
+      width: 800,
+      height: 600,
+      backgroundColor: '#1e1e1e',
+      scene: { create }
+    };
+
+    const game = new Phaser.Game(config);
+
+    function create() {
+      const graphics = this.add.graphics();
+
+    
+      graphics.lineStyle(4, 0xffffff, 1);
+
+     
+      graphics.fillStyle(0x00aaff, 1);
+      graphics.fillCircle(100, 100, 50);
+      graphics.strokeCircle(100, 100, 50);
+
+      graphics.fillStyle(0xff4444, 1);
+      const tri = new Phaser.Geom.Triangle(700, 50, 750, 150, 650, 150);
+      graphics.fillTriangleShape(tri);
+      graphics.strokeTriangleShape(tri);
+
+    
+      graphics.fillStyle(0x33ff66, 1);
+      graphics.fillRect(50, 450, 100, 100);
+      graphics.strokeRect(50, 450, 100, 100);
+
+      
+      graphics.fillStyle(0xffcc00, 1);
+      const diamond = new Phaser.Geom.Polygon([
+        700, 500,
+        750, 550,
+        700, 600,
+        650, 550
+      ]);
+      graphics.fillPoints(diamond.points, true);
+      graphics.strokePoints(diamond.points, true);
+    }
+  </script>
+</body>
+</html>
